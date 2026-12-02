@@ -1,0 +1,18 @@
+config-version: 8
+server:
+  host: "127.0.0.1"
+  port: 8317
+management:
+  allow-remote: false
+  secret-key: ""
+  disable-control-panel: true
+access:
+  # Replaced during local setup; this is NOT an OpenAI API key.
+  api-keys:
+    - "__LOCAL_CLIENT_TOKEN__"
+oauth:
+  auth-dir: "~/.local/share/cliproxyapi/auth"
+routing:
+  retry:
+    request-retry: 0
+    max-retry-interval: 0

@@ -8,3 +8,8 @@ lnav/.config/lnav/view-info-*.json
 
 # delve runtime state (not config)
 delve/.dlv/.dbg_history
+
+# TWG-managed skill links point into this machine's ~/.config/twg/skills.
+# Recreate with: twg skills install --yes
+/opencode/.config/opencode/skills/twg
+/opencode/.config/opencode/skills/twg-*

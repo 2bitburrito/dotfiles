@@ -1,8 +1,8 @@
 /**
- * git-ai plugin for OpenCode
+ * Git AI authorship checkpoints for OpenCode V2.
  *
  * This plugin integrates git-ai with OpenCode to track AI-generated code.
- * It uses the tool.execute.before and tool.execute.after events to create
+ * It uses the V2 tool execute.before and execute.after hooks to create
  * checkpoints that mark code changes as human or AI-authored.
  *
  * Installation:
@@ -14,18 +14,42 @@
  *   - git-ai must be installed (path is injected at install time)
  *
  * @see https://github.com/git-ai-project/git-ai
- * @see https://opencode.ai/docs/plugins/
+ * @see https://opencode.ai/v2/docs/build/plugins
  */
 
-import type { Plugin } from "@opencode-ai/plugin"
 import { spawn } from "child_process"
 import { readFile, stat } from "fs/promises"
 import { dirname, isAbsolute, join, resolve } from "path"
 
 // Absolute path to git-ai binary, replaced at install time by `git-ai install-hooks`
-const GIT_AI_BIN = "/Users/hpalmer/.git-ai/bin/git-ai"
+const GIT_AI_BIN = "/home/hpalmer/.git-ai/bin/git-ai"
 const CHECKPOINT_TIMEOUT_MS = 10_000
-const CHECKPOINT_ARGS = ["checkpoint", "opencode", "--hook-input", "stdin"]
+// The opencode preset reads V1's SQLite transcript layout. Use Git AI's
+// agent-neutral contract so V2 supplies its actual session/model via the API.
+const CHECKPOINT_ARGS = ["checkpoint", "agent-v1", "--hook-input", "stdin"]
+
+type V2ToolEvent = {
+  tool: string
+  sessionID: string
+  id: string
+  input: unknown
+  status?: "completed" | "error"
+  result?: { metadata?: unknown }
+}
+
+// Structural typing avoids a runtime dependency on the obsolete V1 package.
+type V2PluginContext = {
+  location: { directory: string }
+  session: {
+    get(input: { sessionID: string }): Promise<{
+      location: { directory: string }
+      model?: { providerID: string; id: string }
+    }>
+  }
+  tool: {
+    hook(name: "execute.before" | "execute.after", callback: (event: V2ToolEvent) => Promise<void>): Promise<unknown>
+  }
+}
 
 // Tools that modify files and should be tracked
 const FILE_EDIT_TOOLS = new Set([
@@ -196,7 +220,8 @@ const swallowHookErrors = <Args extends unknown[]>(
     try {
       await hook(...args)
     } catch (error) {
-      debugLog(label, error)
+      // Attribution failures must be visible even when debug logging is off.
+      console.error(`[git-ai opencode] ${label}`, error)
     }
   }
 }
@@ -258,21 +283,11 @@ const runCheckpoint = (hookInput: string): Promise<void> => {
   })
 }
 
-export const GitAiPlugin: Plugin = async (ctx) => {
-  try {
-    return createGitAiPlugin(ctx)
-  } catch (error) {
-    debugLog("failed to initialize plugin", error)
-    return {}
-  }
-}
-
-const createGitAiPlugin = (ctx: Parameters<Plugin>[0]): Awaited<ReturnType<Plugin>> => {
-  const { worktree, directory } = ctx
-  const defaultCwd = worktree || directory || process.cwd()
+const createGitAiPlugin = (ctx: V2PluginContext) => {
+  const defaultCwd = ctx.location.directory
 
   // Track pending calls by callID so we can reference them in the after hook
-  const pendingCalls = new Map<string, { repoDir: string; sessionID: string; toolInput: unknown }>()
+  const pendingCalls = new Map<string, { repoDir: string; sessionID: string; toolInput: unknown; model: string }>()
 
   const nearestExistingDirectory = async (pathHint: string): Promise<string | null> => {
     let candidate = pathHint
@@ -456,22 +471,26 @@ const createGitAiPlugin = (ctx: Parameters<Plugin>[0]): Awaited<ReturnType<Plugi
         const callID = hookString(input.callID)
         const sessionID = hookString(input.sessionID)
         const toolInput = output?.args ?? input.args
-        const toolCwd = resolveCwd(extractToolCwd(asRecord(toolInput)))
+        const session = await ctx.session.get({ sessionID })
+        const toolCwd = resolveCwd(extractToolCwd(asRecord(toolInput)) ?? session.location.directory)
         const filePaths = isTrackedEdit ? extractFilePaths(toolInput, toolCwd) : []
         const repoDir = await resolveRepoDir(filePaths, toolCwd)
         if (!repoDir) {
           return
         }
 
-        pendingCalls.set(callID, { repoDir, sessionID, toolInput })
+        const model = session.model ? `${session.model.providerID}/${session.model.id}` : "unknown"
+        pendingCalls.set(`${sessionID}:${callID}`, { repoDir, sessionID, toolInput, model })
 
         const hookInput = JSON.stringify({
-          hook_event_name: "PreToolUse",
-          session_id: sessionID,
+          type: isTrackedBash ? "pre_shell_command" : "human",
+          repo_working_dir: repoDir,
+          will_edit_filepaths: filePaths,
+          agent_name: "opencode",
+          model,
+          conversation_id: sessionID,
           tool_use_id: callID,
-          cwd: repoDir,
-          tool_name: toolName,
-          tool_input: toolInput,
+          command: asRecord(toolInput)?.command,
         })
         await runCheckpoint(hookInput)
       },
@@ -486,25 +505,28 @@ const createGitAiPlugin = (ctx: Parameters<Plugin>[0]): Awaited<ReturnType<Plugi
         }
 
         const callID = hookString(input.callID)
-        const callInfo = pendingCalls.get(callID)
-        pendingCalls.delete(callID)
+        const key = `${hookString(input.sessionID)}:${callID}`
+        const callInfo = pendingCalls.get(key)
+        pendingCalls.delete(key)
 
         if (!callInfo) {
           debugLog(`skipping post-tool checkpoint without matching pre-tool call for ${callID}`)
           return
         }
 
-        const toolCwd = resolveCwd(extractToolCwd(asRecord(input.args)))
+        const toolCwd = callInfo.repoDir
         const metadataFilePaths = extractMetadataFilePaths(output?.metadata, toolCwd)
         const toolInput = withMetadataFilePaths(callInfo.toolInput, metadataFilePaths)
 
         const hookInput = JSON.stringify({
-          hook_event_name: "PostToolUse",
-          session_id: callInfo.sessionID,
+          type: isBashTool(toolName) ? "post_shell_command" : "ai_agent",
+          repo_working_dir: callInfo.repoDir,
+          edited_filepaths: extractFilePaths(toolInput, toolCwd),
+          agent_name: "opencode",
+          model: callInfo.model,
+          conversation_id: callInfo.sessionID,
           tool_use_id: callID,
-          cwd: callInfo.repoDir,
-          tool_name: toolName,
-          tool_input: toolInput,
+          command: asRecord(toolInput)?.command,
         })
         await runCheckpoint(hookInput)
       },
@@ -512,4 +534,21 @@ const createGitAiPlugin = (ctx: Parameters<Plugin>[0]): Awaited<ReturnType<Plugi
   }
 }
 
-export default GitAiPlugin
+export default {
+  id: "git-ai",
+  async setup(ctx: V2PluginContext) {
+    const hooks = createGitAiPlugin(ctx)
+    await ctx.tool.hook("execute.before", async (event) => {
+      await hooks["tool.execute.before"]({
+        tool: event.tool, sessionID: event.sessionID, callID: event.id, args: event.input,
+      })
+    })
+    await ctx.tool.hook("execute.after", async (event) => {
+      // A failed tool may have made partial changes, so checkpoint it too.
+      await hooks["tool.execute.after"]({
+        tool: event.tool, sessionID: event.sessionID, callID: event.id, args: event.input,
+      }, { metadata: event.status === "completed" ? event.result?.metadata : undefined })
+    })
+    console.info("[git-ai opencode] V2 checkpoint hooks registered")
+  },
+}

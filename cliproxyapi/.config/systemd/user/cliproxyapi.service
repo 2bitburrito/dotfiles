@@ -1,0 +1,15 @@
+[Unit]
+Description=CLIProxyAPI OAuth gateway for Neovim completion
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/cli-proxy-api -config %h/.local/state/cliproxyapi/config.yaml
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

@@ -22,9 +22,18 @@
       ]
     }
   },
-  "plugin": [
-    "opencode-gemini-auth@1.4.15"
+  "plugins": [
+    "opencode-gemini-auth@1.4.15",
+    "file:///home/hpalmer/.local/lib/node_modules/opencode-with-claude/dist"
   ],
+  "providers": {
+    "anthropic": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:3456/v1",
+        "apiKey": "dummy"
+      }
+    }
+  },
   "permission": {
     "read": {
       "~/go/pkg/mod": "allow",
