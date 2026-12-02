@@ -1,0 +1,51 @@
+opencode/.config/opencode/agents/nvim-completion.md
+  s_447f33a9856bbf::t_05f0f1471c168f 1-4,6-16
+  s_447f33a9856bbf::t_e96740708615bc 5
+cliproxyapi/.config/systemd/user/cliproxyapi.service
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 1-15
+cliproxyapi/README.md
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 1-61
+cliproxyapi/.config/cliproxyapi/config.template.yaml
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 1-18
+.gitignore
+  s_c86ae22ea40692::t_5a87f84cf101b0 11-15
+scripts/configure-cliproxyapi.py
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 1-38
+opencode/.config/opencode/plugins/claude-workdir-v2.ts
+  s_2f8516b9203566::t_d243464b2cdd15 1-47
+opencode/.config/opencode/opencode.json
+  s_2f8516b9203566::t_8f9bca5192b724 25-26,29-36
+  s_2f8516b9203566::t_3b39b974ce5215 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2b0caf9fd0ac3ca1a0f060e19634bbd8bea8ace",
+  "prompts": {},
+  "sessions": {
+    "s_2f8516b9203566": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e70f76c17ffey84VenY3fonvXb",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_447f33a9856bbf": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e38228a38ffefBOoPYK9a93UfU",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_c86ae22ea40692": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc742546affeRnNvCdPjcQRQkd",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    }
+  }
+}
