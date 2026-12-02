@@ -1,0 +1,223 @@
+nvim/.config/nvim/lua/plugins/minuet.lua
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 1-2,4-57
+  s_447f33a9856bbf::t_05f0f1471c168f 3
+nvim/.config/nvim/lua/plugins/render-markdown.lua
+  s_610392b67cdd3a::t_a9c38adca0f396 7-17
+omarchy/.config/omarchy/plugins/hpalmer.tray/manifest.json
+  s_f5592f3297724c::t_02f7d6ac56ae07 1-23
+nvim/.config/nvim/lua/config/keymaps.lua
+  s_e9f4c3845caf75::t_e4f0b7d941a543 53
+  s_447f33a9856bbf::t_554b0639890f88 57-63
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 54-55
+  s_610392b67cdd3a::t_e7d180ba3bc8fa 56
+nvim/.config/nvim/lua/config/opencode_completion_v2.lua
+  s_447f33a9856bbf::t_05f0f1471c168f 1-43,54-147,149-197
+  s_447f33a9856bbf::t_e96740708615bc 148
+  s_447f33a9856bbf::t_a700a5234a3f9f 44-53
+ghostty-omarchy/.config/ghostty/shaders/premade/in-game-crt-cursor.glsl
+  s_a02319bad0a072::t_6942b55b4d68dd 1-157
+ghostty-omarchy/.config/ghostty/config
+  s_a02319bad0a072::t_779dc2e60337f1 50-58
+  s_a02319bad0a072::t_000ec26504cb99 47-49
+  s_a02319bad0a072::t_bec08580b649f2 59-60
+hypr/.config/hypr/bindings.lua
+  s_4afa4f1c58c0a2::t_079e8ad29fef17 51-54
+  s_4afa4f1c58c0a2::t_9d7a5bf621e40e 90,93-101
+tmux/.config/tmux/tmux.conf
+  s_a468c35c3104ed::t_6303d97a5792cb 92-94
+  s_a468c35c3104ed::t_af4cfd9e78c0a1 72
+  s_a468c35c3104ed::t_2ea0fde3c056c9 73
+omarchy/.config/omarchy/shell.json
+  s_f5592f3297724c::t_a5132bae83cad6 4
+  s_f5592f3297724c::t_064cc00d0bb15b 6
+  s_f5592f3297724c::t_02f7d6ac56ae07 43
+  s_f5592f3297724c::t_4662ce5365f1d0 44
+  s_f5592f3297724c::t_dba64877c95285 5
+  s_f5592f3297724c::t_342d2da1bd6dd5 28,90-96
+  s_f5592f3297724c::t_9f857b1ed79847 3
+  s_f5592f3297724c::t_e61f946502d455 45
+omarchy/.config/omarchy/plugins/hpalmer.tray/Tray.qml
+  s_f5592f3297724c::t_b8f7690fa14db6 29
+  s_f5592f3297724c::t_4662ce5365f1d0 159-345
+  s_f5592f3297724c::t_2fa81abae11fbc 28,808
+  s_f5592f3297724c::t_99b3e75d383b4c 25-27
+  s_f5592f3297724c::t_1bb203c75be43f 30-32,156-158
+  s_f5592f3297724c::t_93904a6863f400 346-348,805-807
+  s_f5592f3297724c::t_1c6025ddb2b69d 809-811
+Makefile
+  s_c86ae22ea40692::t_9c4c6b5bcadcad 1,79-80
+  s_c86ae22ea40692::t_d483f6ebae1795 81
+ghostty-omarchy/.config/ghostty/shaders/premade/SOURCE.txt
+  s_a02319bad0a072::t_779dc2e60337f1 2-9
+  s_a02319bad0a072::t_815946d6612023 1,10-12
+nvim/.config/nvim/lua/plugins/lspconfig.lua
+  s_cf67b3ee8c5d3a::t_49350d0e52921a 3-45,125,127-130,132-134
+  s_73e38744273d04::t_4ebe2c46caacd7 48-58,135-136
+  s_73e38744273d04::t_d612d5d977ffe2 47
+  s_cf67b3ee8c5d3a::t_7b88fe39e8b87d 122-124
+  s_cf67b3ee8c5d3a::t_d5687a12e9fc02 126
+  s_cf67b3ee8c5d3a::t_d224dec328637a 131
+zsh/.zshrc
+  s_c86ae22ea40692::t_9c4c6b5bcadcad 233,237
+ghostty-omarchy/.config/ghostty/shaders/cursor-trail.glsl
+  s_a02319bad0a072::t_dc8150ec45a694 1-43
+omarchy/.config/omarchy/plugins/hpalmer.media/manifest.json
+  s_f5592f3297724c::t_342d2da1bd6dd5 1-26
+nvim/.config/nvim/lua/config/autocmds.lua
+  s_a468c35c3104ed::t_af4cfd9e78c0a1 56-63,74-75,77-80,82,85,87-95
+  s_a468c35c3104ed::t_bce1b9fac14298 81,83-84,86
+  s_6fe8152a294974::t_a72969a821f115 52
+  s_a468c35c3104ed::t_ebb5282cb95768 64-66,71-73
+  s_a468c35c3104ed::t_45652aa5073570 76
+nvim/.config/nvim/lazy-lock.json
+  s_447f33a9856bbf::t_5a3c3b64ab29f0 73
+omarchy/.config/omarchy/plugins/hpalmer.bar/Bar.qml
+  s_f5592f3297724c::t_b1afb5479ed913 1852-1854
+  s_f5592f3297724c::t_6a0b899c82f7b5 2205-2206
+  s_f5592f3297724c::t_e06a62f85efaf4 1-124,129-131,134-577,580-1015,1017-1019,1032-1242,1244,1248-1626,1628-1643,1645-1800,1808,1812-1834,1936-1946,1948-1952,1954-1989,1995-2012,2014-2035,2038-2049,2052-2063,2066-2204,2207-2291
+  s_f5592f3297724c::t_a9cb5bcdec022c 1627,1644
+  s_f5592f3297724c::t_768ceb2202e1cd 1847-1851,1855-1869,1890,1897
+  s_f5592f3297724c::t_b8f7690fa14db6 1991
+  s_f5592f3297724c::t_21138635ecf6e6 1016,1020-1031
+  s_f5592f3297724c::t_dba64877c95285 1990,1992-1994,2036-2037,2050-2051,2064-2065
+  s_f5592f3297724c::t_a5132bae83cad6 578-579
+  s_f5592f3297724c::t_779f6c72396ec0 1243,1246-1247
+  s_f5592f3297724c::t_4662ce5365f1d0 125-128,132-133,1245,1801-1807,1809-1811,1835-1846,1870-1889,1891-1896,1898-1935,1947,1953,2013
+hypr/.config/hypr/monitors.lua
+  s_927bba51886626::t_43c4109bcbdb8f 8-9
+  s_927bba51886626::t_6a5e0d7e94aec9 10-11
+omarchy/.config/omarchy/plugins/hpalmer.media/BarWidget.qml
+  s_f5592f3297724c::t_6a0b899c82f7b5 10-12
+  s_f5592f3297724c::t_f987b52f1e368a 65-66
+  s_f5592f3297724c::t_a0fcc8548db1a2 7-9
+  s_f5592f3297724c::t_ab53d522b520a8 13-15,62-64
+  s_f5592f3297724c::t_b202184c4f6b51 67-69
+ghostty-omarchy/.config/ghostty/shaders/premade/cursor_blaze.glsl
+  s_a02319bad0a072::t_815946d6612023 1-2,4,7,76,176-177
+  s_a02319bad0a072::t_6942b55b4d68dd 8-75,77-175,178-179
+  s_a02319bad0a072::t_86e322c8e8bdca 3
+  s_a02319bad0a072::t_95ae193fd401e3 5-6
+omarchy/.config/omarchy/plugins/hpalmer.workspaces/Workspaces.qml
+  s_f5592f3297724c::t_f987b52f1e368a 116-175
+  s_f5592f3297724c::t_8d8f79590f3d72 113-115
+  s_f5592f3297724c::t_999d31cfe84330 176-178
+herdr/.config/herdr/config.toml
+  s_c86ae22ea40692::t_9c4c6b5bcadcad 1-67,69-132
+  s_c86ae22ea40692::t_552b4b4527adfb 68
+ghostty-omarchy/.config/ghostty/shaders/premade/smear_cursor_blocks.glsl
+  s_a02319bad0a072::t_6942b55b4d68dd 1-215
+nvim/.config/nvim/lua/config/ai_completion.lua
+  s_447f33a9856bbf::t_05f0f1471c168f 4-7
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 1-3,8-11
+ghostty-omarchy/.config/ghostty/shaders/premade/cursor_lightning.glsl
+  s_a02319bad0a072::t_6942b55b4d68dd 1-125
+nvim/.config/nvim/lua/plugins/super-maven.lua
+  s_447f33a9856bbf::t_f6b3a9a0668bd8 3
+nvim/.config/nvim/lua/plugins/opencode.lua
+  s_447f33a9856bbf::t_05f0f1471c168f 1-16,18-37
+  s_447f33a9856bbf::t_c8861d24c73ce3 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "350acfa5e272416c5cf62011855642d310c2aca2",
+  "prompts": {},
+  "sessions": {
+    "s_447f33a9856bbf": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e38228a38ffefBOoPYK9a93UfU",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_4afa4f1c58c0a2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e7643aec5ffe5KRTecEAVTcPhK",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_610392b67cdd3a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e7550985dffeAgvKYemkJpHsnW",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_6fe8152a294974": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_deafb17bcffeLFQVNc8eora4OT",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_73e38744273d04": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd0a0a2d2ffe1oU4biJ8W9qrRX",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_927bba51886626": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e66fcb09fffezubX4JyypvRtIe",
+        "model": "anthropic/claude-sonnet-5-5"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_a02319bad0a072": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_df92472cdffegz1AqFhHOHnpH5",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_a468c35c3104ed": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e97877ff1ffegOiuZ1zp2ysJfj",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_c86ae22ea40692": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc742546affeRnNvCdPjcQRQkd",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_cf67b3ee8c5d3a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e5f16d086fferKi2BJ4O9MrWfm",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_e9f4c3845caf75": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e66e8b887ffe7sUZFQvMmBgbGg",
+        "model": "openai/gpt-6-luna"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    },
+    "s_f5592f3297724c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e9a2222cfffepc8RVsN6KekK18",
+        "model": "openai/gpt-6.1-sol"
+      },
+      "human_author": "Hugh Palmer <palmerhap@gmail.com>"
+    }
+  }
+}
