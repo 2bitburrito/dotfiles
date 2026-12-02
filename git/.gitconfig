@@ -56,3 +56,6 @@
 # skipped by git if the file doesn't exist, see git-darwin package
 [include]
 	path = ~/.gitconfig.local
+[trace2]
+	eventNesting = 0
+	eventTarget = af_unix:stream:/home/hpalmer/.git-ai/internal/daemon/trace2.sock

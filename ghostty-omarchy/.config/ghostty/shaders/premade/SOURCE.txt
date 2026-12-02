@@ -1,0 +1,12 @@
+Downloaded from https://github.com/hackrdotsh/ghostty-shaders
+Commit: 6b3e4d1c88e62989e5fa626a9fa59b4a8664ce6f
+
+cursor_blaze.glsl
+cursor_lightning.glsl
+smear_cursor_blocks.glsl
+in-game-crt-cursor.glsl
+
+See individual shader headers for attribution and license information.
+
+Local changes: cursor_blaze.glsl uses live theme palette colors and a
+shorter editable DURATION constant (0.35 seconds instead of 0.5).

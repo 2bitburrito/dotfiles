@@ -1,4 +1,4 @@
-.PHONY: install install-common install-darwin install-omarchy install-tmux-plugins install-zsh-deps set-shell hooks
+.PHONY: install install-common install-darwin install-omarchy install-herdr install-tmux-plugins install-zsh-deps set-shell hooks
 
 UNAME := $(shell uname)
 OH_MY_ZSH_DIR := $(HOME)/.oh-my-zsh
@@ -75,6 +75,9 @@ set-shell:
 	else \
 		echo "zsh is already the login shell."; \
 	fi
+
+install-herdr:
+	@stow --no-folding --dir="$(CURDIR)" --target="$(HOME)" herdr
 
 install-tmux-plugins:
 	@echo "Installing tmux plugins..."

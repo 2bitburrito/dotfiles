@@ -48,11 +48,18 @@ end
 hl.unbind("SUPER + CTRL + LEFT")
 hl.unbind("SUPER + CTRL + RIGHT")
 
+-- Don't switch workspaces when scrolling with SUPER held.
+hl.unbind("SUPER + mouse_down")
+hl.unbind("SUPER + mouse_up")
+
 -- Move focus (SUPER + h/j/k/l).
 o.bind("SUPER + H", "Focus left", hl.dsp.focus({ direction = "l" }))
 o.bind("SUPER + L", "Focus right", hl.dsp.focus({ direction = "r" }))
 o.bind("SUPER + K", "Focus up", hl.dsp.focus({ direction = "u" }))
 o.bind("SUPER + J", "Focus down", hl.dsp.focus({ direction = "d" }))
+
+-- Toggle side-by-side versus top-and-bottom tiling.
+o.bind("SUPER + PERIOD", "Toggle window split", hl.dsp.layout("togglesplit"))
 
 -- Full window (SUPER + F). Maximized, not true fullscreen: keeps bar/gaps/borders,
 -- just fills the usable area (same mode as Omarchy's own SUPER + ALT + F).
@@ -80,8 +87,18 @@ o.bind("SUPER + ALT + J", "Move window to group on bottom", hl.dsp.window.move({
 
 hl.unbind("SUPER + CTRL + H") -- Was: Hardware menu
 hl.unbind("SUPER + CTRL + L") -- Was: Lock system
+hl.unbind("SUPER + CTRL + PERIOD") -- Was: Transcode
 o.bind("SUPER + CTRL + H", "Move grouped window focus left", hl.dsp.group.prev())
 o.bind("SUPER + CTRL + L", "Move grouped window focus right", hl.dsp.group.next())
+
+-- Select group tabs with CTRL, replacing Omarchy's bar-panel shortcuts.
+for index = 1, 9 do
+  local key = "code:" .. tostring(index + 9)
+  hl.unbind("SUPER + ALT + " .. key) -- Was: Switch to group window (1-5)
+  hl.unbind("SUPER + CTRL + " .. key) -- Was: Bar panel
+  o.bind("SUPER + CTRL + " .. key, "Switch to group window " .. index, hl.dsp.group.active({ index = index }))
+end
+
 o.bind("SUPER + CTRL + ALT + H", "Hardware menu", "omarchy-menu toggle hardware")
 o.bind("SUPER + CTRL + ALT + L", "Lock system", "omarchy-system-lock")
 -- Dedicated T workspace (SUPER + T): switch to workspace 5, launching a

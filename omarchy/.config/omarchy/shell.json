@@ -1,13 +1,19 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
+    "id": "hpalmer.bar",
+    "height": 40,
+    "capsulePadding": 8,
+    "centerAnchor": "hpalmer.workspaces",
     "layout": {
       "center": [
         {
-          "id": "omarchy.keyboard-layout"
+          "id": "hpalmer.workspaces"
         },
         {
-          "id": "hpalmer.workspaces"
+          "id": "omarchy.clock",
+          "format": "ddd d MMM HH:mm",
+          "formatAlt": "ddd d MMM yyyy",
+          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "left": [
@@ -15,13 +21,11 @@
           "id": "omarchy.menu"
         },
         {
-          "id": "omarchy.system-update"
+          "id": "omarchy.system-update",
+          "drawer": true
         },
         {
-          "id": "omarchy.clock",
-          "format": "ddd d MMM HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm"
+          "id": "hpalmer.media"
         },
         {
           "id": "omarchy.weather"
@@ -32,20 +36,36 @@
       ],
       "right": [
         {
-          "id": "omarchy.tailscale"
+          "id": "omarchy.tailscale",
+          "drawer": true
         },
         {
-          "id": "omarchy.tray"
+          "id": "hpalmer.tray",
+          "flat": true,
+          "drawer": true
         },
         {
           "id": "appgate",
-          "type": "qml"
+          "type": "qml",
+          "drawer": true
         },
         {
-          "id": "omarchy.agents"
+          "id": "omarchy.agents",
+          "drawer": true
         },
         {
-          "id": "omarchy.monitor"
+          "id": "omarchy.keyboard-layout",
+          "drawer": true
+        },
+        {
+          "id": "hpalmer.system-drawer"
+        },
+        {
+          "id": "omarchy.monitor",
+          "drawer": true
+        },
+        {
+          "id": "omarchy.audio"
         },
         {
           "id": "omarchy.bluetooth"
@@ -54,10 +74,8 @@
           "id": "omarchy.network"
         },
         {
-          "id": "omarchy.audio"
-        },
-        {
-          "id": "omarchy.power"
+          "id": "omarchy.power",
+          "showPercentage": true
         }
       ]
     },
@@ -69,5 +87,11 @@
     "screensaver": 150
   },
   "plugins": [],
-  "version": 1
+  "version": 1,
+  "disabledPlugins": [
+    "omarchy.media"
+  ],
+  "cloneSourceRestores": [
+    "hpalmer.media"
+  ]
 }

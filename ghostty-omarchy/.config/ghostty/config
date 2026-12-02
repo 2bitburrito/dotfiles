@@ -12,8 +12,8 @@ font-feature = dlig
 
 # Window
 window-theme = ghostty
-window-padding-x = 2
-window-padding-y = 2
+window-padding-x = 6
+window-padding-y = 4
 confirm-close-surface=false
 resize-overlay = never
 gtk-toolbar-style = flat
@@ -44,3 +44,17 @@ mouse-scroll-multiplier = 0.95
 
 # Fix general slowness on hyprland (https://github.com/ghostty-org/ghostty/discussions/3224)
 async-backend = epoll
+
+# Comment out all custom-shader lines to disable effects.
+# custom-shader = shaders/cursor-trail.glsl
+# Premades from https://github.com/hackrdotsh/ghostty-shaders
+# Fiery trail:
+# custom-shader = shaders/premade/cursor_blaze.glsl
+# Brief jagged lightning bolts:
+# custom-shader = shaders/premade/cursor_lightning.glsl
+# Blocky cursor smear:
+# custom-shader = shaders/premade/smear_cursor_blocks.glsl
+# Glowing cursor highlights and trails on large jumps:
+# custom-shader = shaders/premade/in-game-crt-cursor.glsl
+custom-shader = shaders/premade/cursor_warp.glsl
+custom-shader-animation = true

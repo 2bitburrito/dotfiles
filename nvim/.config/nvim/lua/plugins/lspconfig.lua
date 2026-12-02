@@ -1,6 +1,61 @@
 local venv = os.getenv("VIRTUAL_ENV")
 
+local function hollywood_navigation(command, label)
+  return function()
+    local bufnr = vim.api.nvim_get_current_buf()
+    local client = vim.lsp.get_clients({
+      bufnr = bufnr,
+      name = "hollywood_lsp",
+    })[1]
+    if not client then
+      return vim.notify("Hollywood LSP not attached")
+    end
+
+    client:request("workspace/executeCommand", {
+      command = command,
+      arguments = {
+        vim.lsp.util.make_position_params(0, client.offset_encoding),
+      },
+    }, function(err, locations)
+      if err then
+        return vim.notify(err.message, vim.log.levels.ERROR)
+      end
+      if not locations or #locations == 0 then
+        return vim.notify("No Hollywood " .. label .. " found")
+      end
+      local items = {}
+      for _, item in ipairs(vim.lsp.util.locations_to_items(locations, client.offset_encoding)) do
+        items[#items + 1] = {
+          file = item.filename,
+          pos = { item.lnum, item.col - 1 },
+          text = item.filename .. ":" .. item.lnum .. " " .. item.text,
+        }
+      end
+
+      Snacks.picker({
+        title = "Hollywood " .. label,
+        items = items,
+        format = "file",
+        preview = "file",
+        confirm = "jump",
+      })
+    end, bufnr)
+  end
+end
+
 return {
+  {
+    "mrcjkb/rustaceanvim",
+    opts = {
+      server = {
+        default_settings = {
+          ["rust-analyzer"] = {
+            cargo = { allFeatures = false },
+          },
+        },
+      },
+    },
+  },
   {
     "neovim/nvim-lspconfig",
     dependencies = {
@@ -61,12 +116,29 @@ return {
           completeUnimported = true,
         },
         postgres_lsp = {},
+        hollywood_lsp = {
+          mason = false,
+          cmd = { vim.fn.expand("~/.local/bin/hollywood-lsp") },
+          filetypes = { "go" },
+          root_markers = { "go.work", "go.mod", ".git" },
+          keys = {
+            {
+              "<leader>fa",
+              hollywood_navigation("hollywood.goToReceiver", "receivers"),
+              desc = "Hollywood receivers",
+            },
+            {
+              "<leader>fs",
+              hollywood_navigation("hollywood.goToSender", "senders"),
+              desc = "Hollywood senders",
+            },
+          },
+        },
         robotcode = {
           cmd = { "robotcode", "language-server" },
           filetypes = { "robot", "resource" },
           root_markers = { "robot.toml", "pyproject.toml", "Pipfile", ".git" },
-          cmd_env = venv
-              and { PYTHONPATH = string.gsub(vim.fn.glob(venv .. "/lib/python*/site-packages"), "\n", ":") }
+          cmd_env = venv and { PYTHONPATH = string.gsub(vim.fn.glob(venv .. "/lib/python*/site-packages"), "\n", ":") }
             or nil,
           get_language_id = function(_, _)
             return "robotframework"

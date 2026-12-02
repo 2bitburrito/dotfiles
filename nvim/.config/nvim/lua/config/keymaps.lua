@@ -50,16 +50,17 @@ map({ "n" }, "<leader>e", function()
 end, { noremap = true, desc = "Open Oil floating with preview" })
 
 -- Toggle AI Autocompletion:
-map({ "n" }, "<leader>at", function()
-  local sM = require("supermaven-nvim.api")
-  sM.toggle()
-  -- make a notification
-  if sM.is_running() then
-    vim.notify("SuperMaven toggled on")
-  else
-    vim.notify("SuperMaven toggled off")
-  end
-end, { noremap = true, desc = "Toggle SuperMaven" })
+map("n", "<leader>at", function()
+  require("config.ai_completion").toggle()
+end, { noremap = true, desc = "Toggle AI completion" })
+
+-- Request an AI completion now (enters insert mode and asks for a suggestion):
+map("n", "<leader>aa", function()
+  vim.cmd("startinsert")
+  vim.schedule(function()
+    require("opencode").request_completion()
+  end)
+end, { noremap = true, desc = "Request AI completion" })
 
 -- Try to fix stupid esc j/k behaviour...?
 -- map({ "n", "i", "v" }, "<A-j>", "<Nop>", { silent = true })

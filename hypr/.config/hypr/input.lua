@@ -7,50 +7,50 @@
 -- Setting kb_options here overrides that default entirely, so Caps Lock just
 -- toggles caps again.
 hl.config({
-  input = {
-    kb_options = "",
-  },
+	input = {
+		kb_options = "",
+	},
 })
 
 -- Keyboard layout and options.
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input
 hl.config({
-  input = {
-    -- Change speed of keyboard repeat.
-    repeat_rate = 35,
-    repeat_delay = 150,
+	input = {
+		-- Change speed of keyboard repeat.
+		repeat_rate = 35,
+		repeat_delay = 180,
 
-    -- Start with numlock on by default.
-    numlock_by_default = true,
-    --
-    -- Increase sensitivity for mouse/trackpad (default: 0).
-    sensitivity = 0,
-    --
-    -- Turn off mouse acceleration (default: adaptive).
-    --     accel_profile = "flat",
-    --
-    --
-    --
-    -- Scroll fasctor for mouse wheel:
-    scroll_factor = 0.6,
+		-- Start with numlock on by default.
+		numlock_by_default = true,
+		--
+		-- Increase sensitivity for mouse/trackpad (default: 0).
+		sensitivity = 0,
+		--
+		-- Turn off mouse acceleration (default: adaptive).
+		--     accel_profile = "flat",
+		--
+		--
+		--
+		-- Scroll fasctor for mouse wheel:
+		scroll_factor = 0.9,
 
-    touchpad = {
-      scroll_factor = 0.3,
-      drag_3fg = 1,
-    }
-    -- Enable the touchpad while typing.
-    --       disable_while_typing = false,
-    --
-    -- Left-click-and-drag with three fingers.
-    --     },
-  },
+		touchpad = {
+			scroll_factor = 0.3,
+			drag_3fg = 1,
+		},
+		-- Enable the touchpad while typing.
+		--       disable_while_typing = false,
+		--
+		-- Left-click-and-drag with three fingers.
+		--     },
+	},
 })
 
 hl.config({
-  cursor = {
-    -- Mouse cursor jumping when focus changes
-    no_warps = false,
-  }
+	cursor = {
+		-- Mouse cursor jumping when focus changes
+		no_warps = false,
+	},
 })
 
 -- App-specific touchpad scroll speeds.

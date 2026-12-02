@@ -1,0 +1,132 @@
+# tmux session -> workspace; window -> tab; pane -> pane.
+# Matched to tmux/.config/tmux/tmux.conf; requires Herdr 0.9.1+.
+onboarding = false
+
+[theme]
+name = "catppuccin"
+
+# Herdr's built-in Catppuccin is Mocha; these are Macchiato overrides.
+[theme.custom]
+panel_bg = "#24273a"
+sidebar_bg = "reset"
+active_row_bg = "#363a4f"
+selection_bg = "#494d64"
+surface0 = "#363a4f"
+surface1 = "#494d64"
+surface_dim = "#1e2030"
+overlay0 = "#6e738d"
+overlay1 = "#8087a2"
+text = "#cad3f5"
+subtext0 = "#a5adcb"
+accent = "#f5a97f"
+mauve = "#c6a0f6"
+green = "#a6da95"
+yellow = "#eed49f"
+red = "#ed8796"
+blue = "#8aadf4"
+teal = "#8bd5ca"
+peach = "#f5a97f"
+
+[terminal]
+default_shell = "/bin/zsh"
+new_cwd = "follow"
+
+[keys]
+prefix = "ctrl+space"
+help = "prefix+?"
+detach = "prefix+d"
+reload_config = "prefix+shift+r"
+copy_mode = "prefix+["
+
+new_tab = "prefix+w"
+rename_tab = "prefix+shift+w"
+close_tab = "prefix+shift+c"
+previous_tab = "prefix+ctrl+h"
+next_tab = "prefix+ctrl+l"
+switch_tab = "prefix+1..9"
+
+new_workspace = "prefix+shift+n"
+rename_workspace = "prefix+shift+s"
+workspace_picker = "prefix+0"
+settings = "prefix+alt+s"
+toggle_sidebar = "prefix+alt+b"
+open_notification_target = "prefix+alt+o"
+edit_scrollback = "prefix+alt+e"
+
+split_horizontal = "prefix+s"
+split_vertical = "prefix+v"
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+close_pane = "prefix+c"
+zoom = "prefix+z"
+resize_mode = "prefix+r"
+resize_pane_left = "prefix+comma"
+resize_pane_right = "prefix+period"
+resize_pane_down = "prefix+minus"
+resize_pane_up = "prefix+="
+# Shift+hjkl below focuses and zooms, rather than Herdr's default swapping.
+swap_pane_left = ""
+swap_pane_down = "prefix+x"
+swap_pane_up = ""
+swap_pane_right = ""
+
+[[keys.command]]
+key = "prefix+ctrl+c"
+type = "shell"
+command = '"$HERDR_BIN_PATH" tab create --cwd "$HOME" --focus'
+description = "new tab in home"
+
+[[keys.command]]
+key = "prefix+shift+h"
+type = "shell"
+command = '"$HERDR_BIN_PATH" pane focus --pane "$HERDR_ACTIVE_PANE_ID" --direction left && "$HERDR_BIN_PATH" pane zoom --current --toggle'
+description = "focus left and toggle zoom"
+
+[[keys.command]]
+key = "prefix+shift+j"
+type = "shell"
+command = '"$HERDR_BIN_PATH" pane focus --pane "$HERDR_ACTIVE_PANE_ID" --direction down && "$HERDR_BIN_PATH" pane zoom --current --toggle'
+description = "focus down and toggle zoom"
+
+[[keys.command]]
+key = "prefix+shift+k"
+type = "shell"
+command = '"$HERDR_BIN_PATH" pane focus --pane "$HERDR_ACTIVE_PANE_ID" --direction up && "$HERDR_BIN_PATH" pane zoom --current --toggle'
+description = "focus up and toggle zoom"
+
+[[keys.command]]
+key = "prefix+shift+l"
+type = "shell"
+command = '"$HERDR_BIN_PATH" pane focus --pane "$HERDR_ACTIVE_PANE_ID" --direction right && "$HERDR_BIN_PATH" pane zoom --current --toggle'
+description = "focus right and toggle zoom"
+
+[[keys.command]]
+key = "prefix+t"
+type = "shell"
+command = '"$HERDR_BIN_PATH" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction down --focus'
+description = "terminal below (resize with prefix+minus/equals)"
+
+[ui]
+accent = "#f5a97f"
+pane_gaps = false
+pane_outer_borders = false
+pane_scrollbars = false
+mouse_capture = true
+copy_on_select = true
+mouse_scroll_lines = 1
+confirm_close = true
+prompt_new_tab_name = false
+tab_bar_position = "top"
+sidebar_start_collapsed = true
+sidebar_collapsed_mode = "hidden"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "datetime", format = "󰭦 %A-%d  󰅐 %H:%M" },
+]
+tab_bar_right_separator = " │ "
+window_title = "{hostname}: {workspace}"
+
+[experimental]
+pane_history = false

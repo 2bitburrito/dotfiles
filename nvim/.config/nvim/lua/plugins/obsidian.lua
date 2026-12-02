@@ -1,5 +1,4 @@
-local vault_path = vim.env.OBSIDIAN_VAULT
-  or "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Coding Vault"
+local vault_path = vim.env.OBSIDIAN_VAULT or "~/Documents/Obsidian Vault/"
 
 return {
   "obsidian-nvim/obsidian.nvim",
@@ -12,7 +11,7 @@ return {
   },
   opts = {
     ui = {
-      enable = false,
+      enable = true,
     },
     completion = {
       blink = true,

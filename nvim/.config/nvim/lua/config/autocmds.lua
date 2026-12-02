@@ -49,6 +49,47 @@ local set_autoformat = function(pattern, bool_val)
 end
 
 set_autoformat({
+  "python",
   "yaml",
   -- "robot"
 }, false)
+
+local function update_tmux_file(clear)
+  local name = ""
+  if not clear and vim.bo.buftype == "" then
+    name = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t")
+    name = name:gsub("#", "##"):gsub("[%c]", " ")
+  end
+  vim.fn.jobstart({
+    "tmux",
+    "set-option",
+    "-p",
+    "-t",
+    vim.env.TMUX_PANE,
+    "@nvim_file",
+    name,
+    ";",
+    "refresh-client",
+    "-S",
+  })
+end
+
+-- Publish the current filename to this tmux pane's status line.
+if vim.env.TMUX and vim.env.TMUX_PANE then
+  local group = vim.api.nvim_create_augroup("tmux_current_file", { clear = true })
+
+  vim.api.nvim_create_autocmd({ "BufEnter", "BufFilePost", "WinEnter", "TermClose", "FocusGained", "VimResume" }, {
+    group = group,
+    -- Floating terminals may restore the file window after their close event.
+    callback = vim.schedule_wrap(function()
+      update_tmux_file(false)
+    end),
+  })
+  vim.api.nvim_create_autocmd({ "VimLeavePre", "VimSuspend" }, {
+    group = group,
+    callback = function()
+      update_tmux_file(true)
+    end,
+  })
+  update_tmux_file(false)
+end

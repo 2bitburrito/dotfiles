@@ -90,7 +90,7 @@ alias cat=bat
 alias gc="git commit -m"
 alias glog="git log --oneline --graph --decorate --all -10"
 alias ls="lsd"
-alias td='nvim ~/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Coding\ Vault/Daily\ Notes/todo.md'
+alias td='nvim ~/Documents/Obsidian\ Vault/Daily\ Notes/todo.md'
 alias proj='cd "$(find ~/Documents/Projects -mindepth 1 -maxdepth 1 -type d | fzf)"'
 alias k='kubectl'
 alias kctx='kubectx'
@@ -101,7 +101,7 @@ function occ() {
   OPENCODE_CONFIG="$HOME/.config/opencode/claude.json" opencode "$@"
 }
 alias logs="kubectl get deployments | awk 'NR>1 {print $1}' | fzf | xargs stern --output raw"
-alias lg="lazygit"
+alias gg="lazygit"
 alias sfy="spotify_player"
 alias irc="senpai"
 
@@ -212,6 +212,13 @@ tfc() {
   fi
 }
 
+gocover() {
+  local profile=$(mktemp)
+  go test ./... -coverprofile="$profile" &&
+    go tool cover -func="$profile" | tail -1
+  rm -f "$profile"
+}
+
 # Dirs
 alias ..="cd .."
 alias ...="cd ../.."
@@ -223,11 +230,11 @@ alias ......="cd ../../../../.."
 #   TMUX
 # ========
 # Start tmux automatically if not already inside a tmux session but not on SSH
-if command -v tmux &> /dev/null && [ -z "$TMUX" ] && [ ! -n $SSH_CONNECTION ]; then
+if command -v tmux &> /dev/null && [ -z "$TMUX" ] && [ ! -n $SSH_CONNECTION ] && [[ ${HERDR_ENV:-} != 1 ]]; then
     tmux
 fi
 # Keep session persistence in vscode/tmux
-if [[ $TERM_PROGRAM == "vscode" ]]; then
+if [[ $TERM_PROGRAM == "vscode" && ${HERDR_ENV:-} != 1 ]]; then
   tmux new -As $(basename "$PWD")
 fi
 

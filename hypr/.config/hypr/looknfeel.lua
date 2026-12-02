@@ -25,7 +25,7 @@ hl.workspace_rule({
 hl.config({
   decoration = {
     -- Use round window corners.
-    rounding = 5,
+    rounding = 25,
     shadow = {
       enabled = true,
       range = 2,
@@ -33,7 +33,7 @@ hl.config({
       color = "#1a1a1aee",
     },
     motion_blur = {
-      enabled = true,
+      enabled = false,
     },
 
     blur = {
@@ -46,7 +46,7 @@ hl.config({
     },
 
     -- Dim unfocused windows (0.0 = no dim, 1.0 = fully dimmed).
-    dim_inactive = true,
+    dim_inactive = false,
     dim_strength = 0.15,
   },
 })
